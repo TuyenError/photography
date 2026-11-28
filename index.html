@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -12,524 +12,1537 @@
       href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
     />
     <link rel="stylesheet" href="styles.css" />
-    <link rel ="icon" href="assets/logo-tap.png"
-    type="image/x-icon">
+    <link rel="icon" href="assets/logo-tap.png" type="image/x-icon" />
     <title>Tuyen Error | Photography</title>
+    <style>
+      /* ================= INTEGRATED ADMIN PANEL ================= */
+      .admin-lock-screen {
+        position: fixed;
+        inset: 0;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem;
+        background: rgba(17, 24, 39, 0.72);
+        backdrop-filter: blur(4px);
+        z-index: 10000;
+      }
+      .admin-lock-screen.open {
+        display: flex;
+      }
+      .admin-lock-box {
+        position: relative;
+        width: 100%;
+        max-width: 400px;
+        background: var(--white);
+        border: 1px solid #e5e5e5;
+        border-radius: 12px;
+        padding: 2rem;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+        text-align: center;
+      }
+      .admin-close-modal-btn {
+        position: absolute;
+        top: 0.75rem;
+        right: 0.75rem;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: 1px solid #e5e5e5;
+        background: #fafafa;
+        color: var(--text-dark);
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        font-size: 1.1rem;
+      }
+      .admin-close-modal-btn:hover {
+        background: #f0f0f0;
+      }
+      .admin-lock-box h1 {
+        font-family: var(--header-font);
+        font-size: 1.35rem;
+        color: var(--text-dark);
+        margin-bottom: 0.4rem;
+      }
+      .admin-lock-box p {
+        font-size: 0.88rem;
+        color: var(--text-light);
+        margin-bottom: 1.25rem;
+      }
+      .admin-lock-box input {
+        width: 100%;
+        padding: 0.75rem 0.9rem;
+        border: 1px solid #d4d4d4;
+        border-radius: 6px;
+        font-size: 0.95rem;
+        margin-bottom: 0.75rem;
+        outline: none;
+      }
+      .admin-lock-box input:focus {
+        border-color: var(--text-dark);
+      }
+      .admin-lock-error {
+        font-size: 0.84rem;
+        color: #b91c1c;
+        min-height: 1.2rem;
+        margin-bottom: 0.75rem;
+      }
+
+      .admin-page {
+        display: none;
+        max-width: 1120px;
+        margin: 2rem auto;
+        padding: 0 1rem 4rem;
+      }
+      .admin-page.unlocked {
+        display: block;
+      }
+      .admin-topbar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        background: var(--text-dark);
+        color: var(--white);
+        padding: 1.25rem 1.5rem;
+        border-radius: 10px;
+        margin-bottom: 1.5rem;
+      }
+      .admin-topbar h1 {
+        font-family: var(--header-font);
+        font-size: 1.4rem;
+        font-weight: 400;
+      }
+      .admin-topbar-actions {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+      }
+      .admin-card {
+        background: var(--white);
+        border: 1px solid #e5e5e5;
+        border-radius: 10px;
+        padding: 1.5rem;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.05);
+        margin-bottom: 1.5rem;
+      }
+      .admin-card h2 {
+        font-family: var(--header-font);
+        font-size: 1.15rem;
+        margin-bottom: 0.75rem;
+        color: var(--text-dark);
+      }
+      .admin-table-wrap {
+        overflow-x: auto;
+      }
+      table.booking-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+      }
+      table.booking-table th,
+      table.booking-table td {
+        padding: 0.75rem 0.65rem;
+        border-bottom: 1px solid #e5e5e5;
+        text-align: left;
+        vertical-align: top;
+      }
+      table.booking-table th {
+        background: #f5f5f5;
+        font-weight: 600;
+        color: var(--text-dark);
+      }
+      .status-badge {
+        display: inline-block;
+        padding: 0.25rem 0.6rem;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 600;
+      }
+      .status-pending {
+        background: #fef3c7;
+        color: #92400e;
+      }
+      .status-confirmed {
+        background: #dcfce7;
+        color: #166534;
+      }
+      .btn-sm {
+        padding: 0.45rem 0.8rem;
+        font-size: 0.82rem;
+        border-radius: 5px;
+      }
+      .btn-outline {
+        background: transparent;
+        color: var(--text-dark);
+        border: 1px solid var(--text-dark);
+      }
+      .btn-outline:hover {
+        background: #f0f0f0;
+        color: var(--text-dark);
+      }
+      .btn-danger-outline {
+        background: transparent;
+        color: #b91c1c;
+        border: 1px solid #fca5a5;
+      }
+      .btn-danger-outline:hover {
+        background: #fef2f2;
+      }
+      .import-row {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        margin-top: 0.5rem;
+      }
+      .import-row input {
+        flex: 1;
+        min-width: 240px;
+        padding: 0.6rem 0.8rem;
+        border: 1px solid #d4d4d4;
+        border-radius: 6px;
+        font-family: inherit;
+      }
+      .admin-log {
+        margin-top: 1rem;
+        font-size: 0.88rem;
+        color: var(--text-light);
+      }
+    </style>
   </head>
   <body>
-    <header class="header" id="home">
-      <nav>
-        <div class="nav__header">
-          <div class="nav__logo">
-            <a href="#">
-              <img src="assets/logo-white.png" alt="logo" />
-            </a>
-          </div>
-          <div class="nav__menu__btn" id="menu-btn">
-            <i class="ri-menu-line"></i>
-          </div>
-        </div>
-        <ul class="nav__links" id="nav-links">
-          <li><a href="#home">HOME</a></li>
-          <li><a href="#about">ABOUT US</a></li>
-          <li><a href="#service">SERVICES</a></li>
-          <li class="nav__logo">
-            <a href="#">
-              <img src="assets/logo-white.png" alt="logo" />
-            </a>
-          </li>
-          <li><a href="#client">CLIENT</a></li>
-          <li><a href="#price">PRICE</a></li>
-          <li><a href="#blog">BLOG</a></li>
-          <li><a href="#contact">CONTACT US</a></li>
-        </ul>
-      </nav>
-    </header>
-
-    <div class="section__container about__container" id="about">
-      <h2 class="section__header">LET TUYEN ERROR SAVE YOUR YOUTH</h2>
-      <p class="section__description">
-        At Tuyen Error, specialize in freezing those fleeting moments in time that hold immense significance for you. 
-        With our passion for photography and keen eye for detail, I transform ordinary moments into extraordinary memories.
-        extraordinary memories.
-      </p>
-      <p class="section__description">
-        Whether it's a milestone event, a candid portrait, or the breathtaking beauty of nature, 
-        I strive to encapsulate the essence of every moment, ensuring that your cherished memories last a lifetime. 
-        Trust me for magic in your life's journey, one frame at a time
-      </p>
-      <img src="assets/logo-dark.png" alt="logo" />
-    </div>
-
-    <div class="section__container portfolio__container">
-      <h2 class="section__header">~ PORTFOLIO ~</h2>
-      <div class="portfolio__grid">
-          <div class="portfolio__card">
-              <img src="assets/portfolio-1.jpg" alt="portfolio" />
-              <div class="portfolio__content">
-                  <a href="https://www.facebook.com/tuyenerror/posts/pfbid0V68NLETWBiLc8Le1YxS7JrG6koHgVbgzd9vGyP6oDR7YrGVXNomwBsrLFy542ZP2l" target="_blank">
-                      <button class="btn">VIEW PORTFOLIO</button>
-                  </a>
-              </div>
-          </div>
-          <div class="portfolio__card">
-              <img src="assets/portfolio-2.jpg" alt="portfolio" />
-              <div class="portfolio__content">
-                  <a href="https://www.facebook.com/tuyenerror/posts/pfbid034fTADYbcfwPWgY2PoRJoNgWJDBGZPqm3xmG9xZAZRVHFKwiwjv78hpitzK4kD8Jml" target="_blank">
-                      <button class="btn">VIEW PORTFOLIO</button>
-                  </a>
-              </div>
-          </div>
-          <div class="portfolio__card">
-              <img src="assets/portfolio-3.jpg" alt="portfolio" />
-              <div class="portfolio__content">
-                  <a href="https://www.facebook.com/tuyenerror/posts/pfbid05vdD51i3P95yp1MNrrrh3iApuFz4FCAJd8dPNRYVL2o921tbgModRTr4KfRonqjcl" target="_blank">
-                      <button class="btn">VIEW PORTFOLIO</button>
-                  </a>
-              </div>
-          </div>
-      </div>
-    </div>
-
-    <section class="service" id="service">
-      <div class="section__container service__container">
-        <h2 class="section__header">~ SERVICES ~</h2>
-        <p class="section__description">
-          At Tuyen Error, we offer a range of professional photography services
-          tailored to meet your unique needs. With a commitment to excellence
-          and creativity, we strive to exceed your expectations, delivering
-          captivating visuals that tell your story with authenticity and
-          passion.
-        </p>
-        <div class="service__grid">
-          <div class="service__card">
-            <h4>Portrait Sessions</h4>
-            <p>
-             My portrait sessions are designed to showcase your personality and style with stunning images.
-            </p>
-          </div>
-          <div class="service__card">
-            <h4>Birthday Photo Session</h4>
-            <p>
-              Appreciate the beauty and magic of new life with our birthday photography sessions.
-            </p>
-          </div>
-          <div class="service__card">
-            <h4>Family Sessions</h4>
-            <p>
-              Cherish the bond of family with our custom-designed playful candid
-              moments and portrait sessions.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- Calendly inline widget begin -->
-    <div class="calendly-inline-widget" data-url="https://calendly.com/tuyenerror-ks/30min" style="min-width:320px;height:700px;"></div>
-    <!-- Calendly inline widget end -->
-    <section class="section__container client__container" id="client">
-      <h2 class="section__header">~ TESTIMONIALS ~</h2>
-      <!-- Slider main container -->
-      <div class="swiper">
-        <!-- Additional required wrapper -->
-        <div class="swiper-wrapper">
-          <!-- Slides -->
-          <div class="swiper-slide">
-            <div class="client__card">
-              <img src="assets/client-1.jpg" alt="client" />
-              <p>
-                Tuyen Error exceeded all our expectations! Their attention to
-                detail and ability to capture the essence of our special day was
-                truly remarkable. Every time we look at our wedding photos,
-                we're transported back to those magical moments. Thank you for
-                preserving our memories so beautifully!
-              </p>
-              <h4>Timmy</h4>
+    <div id="public-site-wrapper">
+      <header class="header" id="home">
+        <nav>
+          <div class="nav__header">
+            <div class="nav__logo">
+              <a href="#">
+                <img src="assets/logo-white.png" alt="logo" />
+              </a>
+            </div>
+            <div class="nav__menu__btn" id="menu-btn">
+              <i class="ri-menu-line"></i>
             </div>
           </div>
-          <div class="swiper-slide">
-            <div class="client__card">
-              <img src="assets/client-2.jpg" alt="client" />
-              <p>
-                We couldn't be happier with our family portrait session with
-                Tuyen Error. They made us feel relaxed and comfortable throughout
-                the entire shoot, resulting in natural and candid photos that
-                perfectly reflect our family dynamic. These images will be
-                cherished for years to come!
-              </p>
-              <h4>Hong Duyen</h4>
-            </div>
-          </div>
-          <div class="swiper-slide">
-            <div class="client__card">
-              <img src="assets/client-3.jpg" alt="client" />
-              <p>
-                Tuyen Error's birthday photo session captured the most precious moments of our lives with tenderness and care. From the joy of birthdays to sweet moments with family, each photo tells a story we will cherish forever. Thank you for creating beautiful memories for our family!
-              </p>
-              <h4>Tran Cong Doan</h4>
-            </div>
-          </div>
-        </div>
-        <!-- If we need pagination -->
-        <div class="swiper-pagination"></div>
-      </div>
-    </section>
-    <section class="price" id="price">
-      <div class="section__container service__container">
-        <h2 class="section__header">~ PHOTO STUDIO PRICE LIST ~</h2>
-        <p class="section__description">
-          Tuyen Error Photo Studio
-          "LET TUYEN ERROR SAVE YOUR YOUTH"
-          Captured with Canon 550D - Timeless moments, professionally preserved.
-        </p>
-        <div class="service__grid">
-          <div class="service__card">
-            <h4>Personal Photography Packages</h4>
-            <p>
-             
-            </p>
-              <h4>PACKAGE 1 ~ 250.000 VNĐ </h4>
-              <p>
-               Chụp trong vòng 45-60 phút
-              </p>
-              <p>
-               Chụp không giới hạn hình
-              </p>
-              <p>
-               Giao toàn file gốc
-              </p>
-              <p>
-               Chỉnh 10 tấm
-              </p>
-              <p>
-               Hỗ trợ tạo dáng
-              </p>
-              <p>
-               Quay 1 video ngắn (nếu khách cần)
-              </p>
-              
-              <h4>PACKAGE 2 ~ 300.000 VNĐ</h4>
-              <p>
-               Chụp trong vòng 1 tiếng - 1 tiếng rưỡi
-              </p>
-              <p>
-               Chụp không giới hạn hình
-              </p>
-              <p>
-               Giao toàn file gốc
-              </p>
-              <p>
-               Chỉnh 15 tấm
-              </p>
-              <p>
-               Hỗ trợ tạo dáng
-              </p>
-              <p>
-               Quay 1 video ngắn (nếu khách cần)
-              </p>
-              <h4>PACKAGE 3 ~ 350.000 VNĐ</h4>
-              <p>
-               Chụp trong vòng 1 tiếng - 2 tiếng
-              </p>
-              <p>
-               Chụp không giới hạn hình
-              </p>
-              <p>
-               Giao toàn file gốc
-              </p>
-              <p>
-               Chỉnh 15-20 tấm
-              </p>
-              <p>
-               Hỗ trợ tạo dáng
-              </p>
-              <p>
-               Quay 1 video ngắn (nếu khách cần)
-              </p>
-          </div>
-          <div class="service__card">
-            <h4>Couple Photography Packages</h4>
-            <p>
-             
-            </p>
-              <h4>PACKAGE 1 ~ 400.000 VNĐ </h4>
-              <p>
-               Chụp trong vòng 30-60 phút
-              </p>
-              <p>
-               Chụp không giới hạn hình
-              </p>
-              <p>
-               Mỗi khách sẽ được chụp cá nhân 5- 10 tấm
-              </p>
-              <p>
-               Giao toàn file gốc
-              </p>
-              <p>
-               Chỉnh 5- 10 tấm
-              </p>
-              <p>
-               Hỗ trợ tạo dáng
-              </p>
-              <p>
-               Quay 1 video ngắn (nếu khách cần)
-              </p>
-              
-              <h4>PACKAGE 2 ~ 450.000 VNĐ</h4>
-              <p>
-               Chụp trong vòng 1 tiếng - 2 tiếng
-              </p>
-              <p>
-               Chụp không giới hạn hình
-              </p>
-              <p>
-               Mỗi khách sẽ được chụp cá nhân 5- 10 tấm
-              </p>
-              <p>
-               Giao toàn file gốc
-              </p>
-              <p>
-               Chỉnh 10 - 15 tấm
-              </p>
-              <p>
-               Hỗ trợ tạo dáng
-              </p>
-              <p>
-               Quay 1 video ngắn (nếu khách cần)
-              </p>
-              <h4>PACKAGE 3 ~ 500.000 VNĐ</h4>
-              <p>
-               Chụp trong vòng 1 tiếng - 2 tiếng
-              </p>
-              <p>
-               Chụp không giới hạn hình
-              </p>
-              <p>
-               Mỗi khách sẽ được chụp cá nhân 15- 20 tấm
-              </p>
-              <p>
-               Giao toàn file gốc
-              </p>
-              <p>
-               Chỉnh 20-25 tấm
-              </p>
-              <p>
-               Hỗ trợ tạo dáng
-              </p>
-              <p>
-               Quay 1 video ngắn (nếu khách cần)
-              </p>
-          </div>
-          <div class="service__card">
-            <h4>Capture Packages (3-6NG)</h4>
-            <p>
-             
-            </p>
-              <h4>PACKAGE 1 ~ 150.000 VNĐ/NG </h4>
-              <p>
-               Chụp nhóm từ 3-6 người
-              </p>
-              <p>
-               Chụp trong vòng 1 tiếng- 1 tiếng rưỡi
-              </p>
-              <p>
-               Chụp không giới hạn hình
-              </p>
-              <p>
-               Mỗi khách sẽ được chụp cá nhân 5 tấm
-              </p>
-              <p>
-               Giao toàn file gốc
-              </p>
-              <p>
-               Chỉnh 10 tấm ( chỉ chỉnh hình nhóm)
-              </p>
-              <p>
-               Hỗ trợ tạo dáng
-              </p>
-              
-              <h4>PACKAGE 2 ~ 180.000 VNĐ/NG</h4>
-              <p>
-               Chụp nhóm từ 3-6 người
-              </p>
-              <p>
-               Chụp trong vòng 1 tiếng- 2 tiếng
-              </p>
-              <p>
-               Chụp không giới hạn hình
-              </p>
-              <p>
-               Mỗi khách sẽ được chụp cá nhân 5-7 tấm
-              </p>
-              <p>
-               Giao toàn file gốc
-              </p>
-              <p>
-               Chỉnh 15 tấm ( chỉ chỉnh hình nhóm)
-              </p>
-              <p>
-               Hỗ trợ tạo dáng
-              </p>
-              <h4>PACKAGE 3 ~ 200.000 VNĐ/NG</h4>
-              <p>
-               Chụp nhóm từ 3-6 người
-              </p>
-              <p>
-               Chụp trong vòng 2 tiếng- 2 tiếng
-              </p>
-              <p>
-               Chụp không giới hạn hình
-              </p>
-              <p>
-               Mỗi khách sẽ được chụp cá nhân 10-15 tấm
-              </p>
-              <p>
-               Giao toàn file gốc
-              </p>
-              <p>
-               Chỉnh 15-20 tấm ( chỉ chỉnh hình nhóm)
-              </p>
-              <p>
-               Hỗ trợ tạo dáng
-              </p>
-          </div>
-        </div>
-        <h2 class="section__header">~ NOTE/ADDITIONAL CHARGES ~</h2>
-        <p class="section__description">
-          👉 Khách book chụp BẮT BUỘC phải cọc 50.000VNĐ/ 1 Gói thì bên Tuyen Error mới chốt lịch chụp
-        </p>
-        <p class="section__description">
-          👉 Khách đã cọc để chốt lịch chụp rồi nhưng lại hủy thì khách mất 100% tiền cọc (có thể dời lịch chụp sang ngày khác)
-        </p>
-        <p class="section__description">
-          👉 Khách book chụp hình vào dịp lễ, Tết .... bên Tuyen Error sẽ phụ phí 50.000VNĐ / 1 buổi chụp
-        </p>
-        <p class="section__description">
-          👉 Đi lại: 30.000 VNĐ - 100.000 VNĐ (tuỳ vào địa điểm thuê xa hay gần)
-        </p>
-        <p class="section__description">
-          👉 Phí nước ở quán coffee, phí thu tại địa điểm chụp, phí studio, ... và những phụ phí khác thì khách chi trả 100%
-        </p>
-      <div class="buttons-container">
-        <div class="price__btn">
-          <a href="https://calendly.com/tuyenerror-ks/30min" target="_blank">
-            <button class="btn">BOOK A PHOTO</button>
-          </a>
-        </div>
-        <div class="Messenger__btn">
-          <a href="https://www.messenger.com/t/106673022007633/" target="_blank">
-            <button class="btn" id="messengerBtn">CHAT ME</button>
-          </a>
-        </div>
-      </div>
-
-      </div>
-    </section>
-    </section>
-    <section class="section__container gallery__container">
-      <h2 class="section__header">~ GALLERY ~</h2>
-      <div class="gallery__grid">
-        <img src="assets/image-1.jpg" alt="gallery" />
-        <img src="assets/image-2.jpg" alt="gallery" />
-        <img src="assets/image-3.jpg" alt="gallery" />
-        <img src="assets/image-4.jpg" alt="gallery" />
-        <img src="assets/image-5.jpg" alt="gallery" />
-        <img src="assets/image-6.jpg" alt="gallery" />
-        <img src="assets/image-7.jpg" alt="gallery" />
-        <img src="assets/image-8.jpg" alt="gallery" />
-        <img src="assets/image-9.jpg" alt="gallery" />
-        <img src="assets/image-10.jpg" alt="gallery" />
-        <img src="assets/image-11.jpg" alt="gallery" />
-        <img src="assets/image-12.jpg" alt="gallery" />
-      </div>
-      <div class="gallery__btn">
-        <a href="https://www.facebook.com/tuyenerror/photos" target="_blank">
-          <button class="btn">VIEW GALLERY</button>
-        </a>
-      </div>
-    </section>
-
-    <section class="blog" id="blog">
-      <div class="section__container blog__container">
-        <div class="blog__content">
-          <h2 class="section__header">~ LATEST BLOG ~</h2>
-          <h4>Capturing Emotion in Every Frame</h4>
-          <p>
-            This blog post delves into the importance of storytelling in
-            photography and how Tuyen Error approaches capturing emotion and
-            narrative in their work. Readers will discover the techniques and
-            strategies used by professional photographers to evoke emotion,
-            convey meaning, and create compelling visual narratives that
-            resonate with viewers on a deep level.
-          </p>
-          <div class="blog__btn">
-            <a href="https://calendly.com/tuyenerror-ks/30min" target="_blank">
-              <button class="btn">BOOK A PHOTO</button>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section class="section__container instagram__container">
-      <h2 class="section__header">~ INSTAGRAM ~</h2>
-      <div class="instagram__flex">
-        <img src="assets/image-1.jpg" alt="instagram" />
-        <img src="assets/image-2.jpg" alt="instagram" />
-        <img src="assets/image-3.jpg" alt="instagram" />
-        <img src="assets/image-4.jpg" alt="instagram" />
-        <img src="assets/image-5.jpg" alt="instagram" />
-        <img src="assets/image-6.jpg" alt="instagram" />
-        <img src="assets/image-7.jpg" alt="instagram" />
-        <img src="assets/image-8.jpg" alt="instagram" />
-      </div>
-    </section>
-
-    <footer id="contact">
-      <div class="section__container footer__container">
-        <div class="footer__col">
-          <img src="assets/logo-dark.png" alt="logo" />
-          <div class="footer__socials">
-            <a href="https://www.facebook.com/tuyenerror/" target="_blank"><i class="ri-facebook-fill"></i></a>
-            <a href="https://www.instagram.com/tuyen_error/" target="_blank"><i class="ri-instagram-line"></i></a>
-            <a href="#" target="_blank"><i class="ri-twitter-fill"></i></a>
-            <a href="https://www.youtube.com/channel/UCiHa0-6mVASpH2vFYrJKxNw/featured" target="_blank"><i class="ri-youtube-fill"></i></a>
-            <a href="https://calendly.com/tuyenerror-ks/30min" target="_blank"><i class="ri-calendar-fill"></i></a>
-          </div>
-        </div>
-        <div class="footer__col">
-          <ul class="footer__links">
+          <ul class="nav__links" id="nav-links">
             <li><a href="#home">HOME</a></li>
-            <li><a href="#about">ABOUT US</a></li>
+            <li><a href="#about">ABOUT</a></li>
             <li><a href="#service">SERVICES</a></li>
+            <li><a href="#booking">BOOKING</a></li>
+            <li class="nav__logo">
+              <a href="#">
+                <img src="assets/logo-white.png" alt="logo" />
+              </a>
+            </li>
             <li><a href="#client">CLIENT</a></li>
             <li><a href="#price">PRICE</a></li>
             <li><a href="#blog">BLOG</a></li>
-            <li><a href="#contact">CONTACT US</a></li>
+            <li><a href="#contact">CONTACT</a></li>
           </ul>
-        </div>
-        <div class="footer__col">
-          <h4>STAY IN TOUCH</h4>
-          <p>
-            Email: tuyenerror.ks@gmail.com
-          </p>
-           <p>
-            Phone: 0964984046
-          </p>
-          <h4>BOOK A PHOTO SHOOT WITH TUYEN ERROR</h4>
-          <p>
-            <a href="https://calendly.com/tuyenerror-ks/30min" target="_blank" class="custom-link"><img src="assets/client-1.jpg" alt="client"></a>
-          </p>
+        </nav>
+      </header>
+
+      <div class="section__container about__container" id="about">
+        <h2 class="section__header">LET TUYEN ERROR SAVE YOUR YOUTH</h2>
+        <p class="section__description">
+          At Tuyen Error, specialize in freezing those fleeting moments in time that hold immense significance for you.
+          With our passion for photography and keen eye for detail, I transform ordinary moments into extraordinary memories.
+        </p>
+        <p class="section__description">
+          Whether it's a milestone event, a candid portrait, or the breathtaking beauty of nature,
+          I strive to encapsulate the essence of every moment, ensuring that your cherished memories last a lifetime.
+          Trust me for magic in your life's journey, one frame at a time.
+        </p>
+        <img src="assets/logo-dark.png" alt="logo" />
+      </div>
+
+      <div class="section__container portfolio__container">
+        <h2 class="section__header">~ PORTFOLIO ~</h2>
+        <div class="portfolio__grid">
+          <div class="portfolio__card">
+            <img src="assets/portfolio-1.jpg" alt="portfolio" />
+            <div class="portfolio__content">
+              <a href="https://www.facebook.com/tuyenerror/posts/pfbid0V68NLETWBiLc8Le1YxS7JrG6koHgVbgzd9vGyP6oDR7YrGVXNomwBsrLFy542ZP2l" target="_blank">
+                <button class="btn">VIEW PORTFOLIO</button>
+              </a>
+            </div>
+          </div>
+          <div class="portfolio__card">
+            <img src="assets/portfolio-2.jpg" alt="portfolio" />
+            <div class="portfolio__content">
+              <a href="https://www.facebook.com/tuyenerror/posts/pfbid034fTADYbcfwPWgY2PoRJoNgWJDBGZPqm3xmG9xZAZRVHFKwiwjv78hpitzK4kD8Jml" target="_blank">
+                <button class="btn">VIEW PORTFOLIO</button>
+              </a>
+            </div>
+          </div>
+          <div class="portfolio__card">
+            <img src="assets/portfolio-3.jpg" alt="portfolio" />
+            <div class="portfolio__content">
+              <a href="https://www.facebook.com/tuyenerror/posts/pfbid05vdD51i3P95yp1MNrrrh3iApuFz4FCAJd8dPNRYVL2o921tbgModRTr4KfRonqjcl" target="_blank">
+                <button class="btn">VIEW PORTFOLIO</button>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="footer__bar">
-        © 2024 Tuyen Error. All rights reserved.
+
+      <section class="service" id="service">
+        <div class="section__container service__container">
+          <h2 class="section__header">~ SERVICES ~</h2>
+          <p class="section__description">
+            At Tuyen Error, we offer a range of professional photography services
+            tailored to meet your unique needs. With a commitment to excellence
+            and creativity, we strive to exceed your expectations, delivering
+            captivating visuals that tell your story with authenticity and
+            passion.
+          </p>
+          <div class="service__grid">
+            <div class="service__card">
+              <h4>Portrait Sessions</h4>
+              <p>
+                My portrait sessions are designed to showcase your personality and style with stunning images.
+              </p>
+            </div>
+            <div class="service__card">
+              <h4>Birthday Photo Session</h4>
+              <p>
+                Appreciate the beauty and magic of new life with our birthday photography sessions.
+              </p>
+            </div>
+            <div class="service__card">
+              <h4>Family Sessions</h4>
+              <p>
+                Cherish the bond of family with our custom-designed playful candid
+                moments and portrait sessions.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Custom Booking Section Begin -->
+      <section class="section__container booking__section" id="booking">
+        <h2 class="section__header">~ BOOK A PHOTO SHOOT ~</h2>
+        <p class="section__description">
+          Chọn ngày, khung giờ và gói chụp phù hợp để lưu giữ thanh xuân cùng Tuyen Error.
+        </p>
+
+        <div class="booking__wrapper">
+          <div class="booking__info">
+            <div class="booking__profile">
+              <img src="assets/book.png" alt="Tuyen Error" />
+              <div>
+                <span class="booking__brand">Tuyen Error</span>
+                <h3>Schedule a photo shoot</h3>
+              </div>
+            </div>
+
+            <div class="booking__meta">
+              <p><i class="ri-time-line"></i> <span id="summary-duration">45 - 120 phút (Tùy gói)</span></p>
+              <p><i class="ri-camera-lens-line"></i> Canon 550D • Giao toàn bộ file gốc</p>
+              <p><i class="ri-map-pin-line"></i> Ngoại cảnh / Studio / Quán Coffee</p>
+            </div>
+
+            <div class="booking__desc">
+              <p><strong>HÃY ĐỂ TUYEN ERROR LƯU GIỮ THANH XUÂN CỦA BẠN</strong></p>
+              <p>
+                Tại Tuyen Error, chúng tôi chuyên đóng băng những khoảnh khắc thoáng qua trong thời gian, mang ý nghĩa to lớn đối với bạn.
+              </p>
+              <p class="booking__note">
+                - Lưu ý: Khách book lịch vui lòng cọc trước <strong>50.000 VNĐ/gói</strong> để chốt lịch chụp.
+              </p>
+            </div>
+          </div>
+
+          <div class="booking__interactive">
+            <div id="booking-step-1">
+              <h4 class="booking__step-title">Select a Date & Time</h4>
+
+              <div class="calendar__header">
+                <button type="button" id="prev-month" class="cal-nav-btn"><i class="ri-arrow-left-s-line"></i></button>
+                <span id="current-month-year">November 2026</span>
+                <button type="button" id="next-month" class="cal-nav-btn"><i class="ri-arrow-right-s-line"></i></button>
+              </div>
+
+              <div class="calendar__weekdays">
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+                <div>Sun</div>
+              </div>
+
+              <div class="calendar__days" id="calendar-days"></div>
+
+              <div class="booking__timezone">
+                <i class="ri-earth-line"></i> Việt Nam Time (GMT+7)
+              </div>
+
+              <div class="time__slots-wrapper" id="time-slots-wrapper" style="display: none;">
+                <p class="selected-date-label">Khung giờ trống ngày <strong id="selected-date-text"></strong>:</p>
+                <div class="time__slots" id="time-slots">
+                  <button type="button" class="time-btn" data-time="07:30">07:30 AM</button>
+                  <button type="button" class="time-btn" data-time="09:00">09:00 AM</button>
+                  <button type="button" class="time-btn" data-time="14:30">02:30 PM</button>
+                  <button type="button" class="time-btn" data-time="16:00">04:00 PM</button>
+                  <button type="button" class="time-btn" data-time="19:00">07:00 PM</button>
+                </div>
+                <button type="button" class="btn booking__next-btn" id="btn-to-step-2" disabled>Tiếp tục điền thông tin</button>
+              </div>
+            </div>
+
+            <form id="booking-step-2" style="display: none;">
+              <div class="step2__header">
+                <button type="button" id="btn-back-step-1" class="back-btn"><i class="ri-arrow-left-line"></i> Quay lại chọn ngày</button>
+                <span class="badge-datetime" id="badge-datetime"></span>
+              </div>
+
+              <div class="form-group">
+                <label>Họ và tên của bạn *</label>
+                <input type="text" id="bk-name" required placeholder="Nhập tên của bạn..." />
+              </div>
+
+              <div class="form-group">
+                <label>Số điện thoại / Zalo *</label>
+                <input type="tel" id="bk-phone" required placeholder="Ví dụ: 0964xxxxxx" />
+              </div>
+
+              <div class="form-group">
+                <label>Email nhận phiếu xác nhận *</label>
+                <input type="email" id="bk-email" required placeholder="Ví dụ: khachhang@gmail.com" />
+              </div>
+
+              <div class="form-group">
+                <label>Chọn gói chụp *</label>
+                <select id="bk-package" required>
+                  <option value="Personal - Package 1 (250.000 VNĐ)">Personal - Package 1 (250.000 VNĐ)</option>
+                  <option value="Personal - Package 2 (300.000 VNĐ)">Personal - Package 2 (300.000 VNĐ)</option>
+                  <option value="Personal - Package 3 (350.000 VNĐ)">Personal - Package 3 (350.000 VNĐ)</option>
+                  <option value="Couple - Package 1 (400.000 VNĐ)">Couple - Package 1 (400.000 VNĐ)</option>
+                  <option value="Couple - Package 2 (450.000 VNĐ)">Couple - Package 2 (450.000 VNĐ)</option>
+                  <option value="Couple - Package 3 (350.000 VNĐ)">Couple - Package 3 (350.000 VNĐ)</option>
+                  <option value="Group (3-6NG) - Package 1 (150k/ng)">Group (3-6NG) - Package 1 (150.000 VNĐ/ng)</option>
+                  <option value="Group (3-6NG) - Package 2 (180k/ng)">Group (3-6NG) - Package 2 (180.000 VNĐ/ng)</option>
+                  <option value="Group (3-6NG) - Package 3 (200k/ng)">Group (3-6NG) - Package 3 (200.000 VNĐ/ng)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Địa điểm dự kiến / Ghi chú thêm</label>
+                <textarea id="bk-note" rows="3" placeholder="Ví dụ: Chụp ở quán cafe hoặc công viên..."></textarea>
+              </div>
+
+              <button type="submit" class="btn booking__submit-btn">Xác nhận đặt lịch</button>
+            </form>
+
+            <div id="booking-step-3" style="display: none;" class="booking__success">
+              <div class="success-icon"><i class="ri-checkbox-circle-fill"></i></div>
+              <h4>Đã tạo phiếu đặt lịch!</h4>
+              <p>Vui lòng gửi thông tin dưới đây qua Messenger để Tuyen Error xác nhận và hướng dẫn cọc 50.000 VNĐ nhé:</p>
+              <div class="booking__receipt" id="booking-receipt"></div>
+              <div class="success-actions">
+                <button type="button" class="btn" id="btn-copy-booking"><i class="ri-file-copy-line"></i> Sao chép thông tin</button>
+                <a href="https://www.messenger.com/t/106673022007633/" target="_blank" class="btn btn-messenger">
+                  <i class="ri-messenger-fill"></i> Gửi qua Messenger
+                </a>
+              </div>
+              <button type="button" class="reset-booking-btn" id="btn-reset-booking">Đặt lịch khác</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Custom Booking Section End -->
+
+      <section class="section__container client__container" id="client">
+        <h2 class="section__header">~ TESTIMONIALS ~</h2>
+        <div class="swiper">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <div class="client__card">
+                <img src="assets/client-1.jpg" alt="client" />
+                <p>
+                  Tuyen Error exceeded all our expectations! Their attention to
+                  detail and ability to capture the essence of our special day was
+                  truly remarkable. Every time we look at our wedding photos,
+                  we're transported back to those magical moments. Thank you for
+                  preserving our memories so beautifully!
+                </p>
+                <h4>Timmy</h4>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="client__card">
+                <img src="assets/client-2.jpg" alt="client" />
+                <p>
+                  We couldn't be happier with our family portrait session with
+                  Tuyen Error. They made us feel relaxed and comfortable throughout
+                  the entire shoot, resulting in natural and candid photos that
+                  perfectly reflect our family dynamic. These images will be
+                  cherished for years to come!
+                </p>
+                <h4>Hong Duyen</h4>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="client__card">
+                <img src="assets/client-3.jpg" alt="client" />
+                <p>
+                  Tuyen Error's birthday photo session captured the most precious moments of our lives with tenderness and care. From the joy of birthdays to sweet moments with family, each photo tells a story we will cherish forever. Thank you for creating beautiful memories for our family!
+                </p>
+                <h4>Tran Cong Doan</h4>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-pagination"></div>
+        </div>
+      </section>
+
+      <section class="price" id="price">
+        <div class="section__container service__container">
+          <h2 class="section__header">~ PHOTO STUDIO PRICE LIST ~</h2>
+          <p class="section__description">
+            Tuyen Error Photo Studio
+            "LET TUYEN ERROR SAVE YOUR YOUTH"
+            Captured with Canon 550D - Timeless moments, professionally preserved.
+          </p>
+          <div class="service__grid">
+            <div class="service__card">
+              <h4>Personal Photography Packages</h4>
+              <h4>PACKAGE 1 ~ 250.000 VNĐ</h4>
+              <p>Chụp trong vòng 45-60 phút</p>
+              <p>Chụp không giới hạn hình</p>
+              <p>Giao toàn file gốc</p>
+              <p>Chỉnh 10 tấm</p>
+              <p>Hỗ trợ tạo dáng</p>
+              <p>Quay 1 video ngắn (nếu khách cần)</p>
+
+              <h4>PACKAGE 2 ~ 300.000 VNĐ</h4>
+              <p>Chụp trong vòng 1 tiếng - 1 tiếng rưỡi</p>
+              <p>Chụp không giới hạn hình</p>
+              <p>Giao toàn file gốc</p>
+              <p>Chỉnh 15 tấm</p>
+              <p>Hỗ trợ tạo dáng</p>
+              <p>Quay 1 video ngắn (nếu khách cần)</p>
+
+              <h4>PACKAGE 3 ~ 350.000 VNĐ</h4>
+              <p>Chụp trong vòng 1 tiếng - 2 tiếng</p>
+              <p>Chụp không giới hạn hình</p>
+              <p>Giao toàn file gốc</p>
+              <p>Chỉnh 15-20 tấm</p>
+              <p>Hỗ trợ tạo dáng</p>
+              <p>Quay 1 video ngắn (nếu khách cần)</p>
+            </div>
+
+            <div class="service__card">
+              <h4>Couple Photography Packages</h4>
+              <h4>PACKAGE 1 ~ 400.000 VNĐ</h4>
+              <p>Chụp trong vòng 30-60 phút</p>
+              <p>Chụp không giới hạn hình</p>
+              <p>Mỗi khách sẽ được chụp cá nhân 5-10 tấm</p>
+              <p>Giao toàn file gốc</p>
+              <p>Chỉnh 5-10 tấm</p>
+              <p>Hỗ trợ tạo dáng</p>
+              <p>Quay 1 video ngắn (nếu khách cần)</p>
+
+              <h4>PACKAGE 2 ~ 450.000 VNĐ</h4>
+              <p>Chụp trong vòng 1 tiếng - 2 tiếng</p>
+              <p>Chụp không giới hạn hình</p>
+              <p>Mỗi khách sẽ được chụp cá nhân 5-10 tấm</p>
+              <p>Giao toàn file gốc</p>
+              <p>Chỉnh 10-15 tấm</p>
+              <p>Hỗ trợ tạo dáng</p>
+              <p>Quay 1 video ngắn (nếu khách cần)</p>
+
+              <h4>PACKAGE 3 ~ 350.000 VNĐ</h4>
+              <p>Chụp trong vòng 1 tiếng - 2 tiếng</p>
+              <p>Chụp không giới hạn hình</p>
+              <p>Mỗi khách sẽ được chụp cá nhân 15-20 tấm</p>
+              <p>Giao toàn file gốc</p>
+              <p>Chỉnh 20-25 tấm</p>
+              <p>Hỗ trợ tạo dáng</p>
+              <p>Quay 1 video ngắn (nếu khách cần)</p>
+            </div>
+
+            <div class="service__card">
+              <h4>Capture Packages (3-6NG)</h4>
+              <h4>PACKAGE 1 ~ 150.000 VNĐ/NG</h4>
+              <p>Chụp nhóm từ 3-6 người</p>
+              <p>Chụp trong vòng 1 tiếng - 1 tiếng rưỡi</p>
+              <p>Chụp không giới hạn hình</p>
+              <p>Mỗi khách sẽ được chụp cá nhân 5 tấm</p>
+              <p>Giao toàn file gốc</p>
+              <p>Chỉnh 10 tấm (chỉ chỉnh hình nhóm)</p>
+              <p>Hỗ trợ tạo dáng</p>
+
+              <h4>PACKAGE 2 ~ 180.000 VNĐ/NG</h4>
+              <p>Chụp nhóm từ 3-6 người</p>
+              <p>Chụp trong vòng 1 tiếng - 2 tiếng</p>
+              <p>Chụp không giới hạn hình</p>
+              <p>Mỗi khách sẽ được chụp cá nhân 5-7 tấm</p>
+              <p>Giao toàn file gốc</p>
+              <p>Chỉnh 15 tấm (chỉ chỉnh hình nhóm)</p>
+              <p>Hỗ trợ tạo dáng</p>
+
+              <h4>PACKAGE 3 ~ 200.000 VNĐ/NG</h4>
+              <p>Chụp nhóm từ 3-6 người</p>
+              <p>Chụp trong vòng 2 tiếng - 2 tiếng</p>
+              <p>Chụp không giới hạn hình</p>
+              <p>Mỗi khách sẽ được chụp cá nhân 10-15 tấm</p>
+              <p>Giao toàn file gốc</p>
+              <p>Chỉnh 15-20 tấm (chỉ chỉnh hình nhóm)</p>
+              <p>Hỗ trợ tạo dáng</p>
+            </div>
+          </div>
+
+          <h2 class="section__header">~ NOTE/ADDITIONAL CHARGES ~</h2>
+          <p class="section__description">
+            👉 Khách book chụp BẮT BUỘC phải cọc 50.000VNĐ/ 1 Gói thì bên Tuyen Error mới chốt lịch chụp
+          </p>
+          <p class="section__description">
+            👉 Khách đã cọc để chốt lịch chụp rồi nhưng lại hủy thì khách mất 100% tiền cọc (có thể dời lịch chụp sang ngày khác)
+          </p>
+          <p class="section__description">
+            👉 Khách book chụp hình vào dịp lễ, Tết .... bên Tuyen Error sẽ phụ phí 50.000VNĐ / 1 buổi chụp
+          </p>
+          <p class="section__description">
+            👉 Đi lại: 30.000 VNĐ - 100.000 VNĐ (tuỳ vào địa điểm thuê xa hay gần)
+          </p>
+          <p class="section__description">
+            👉 Phí nước ở quán coffee, phí thu tại địa điểm chụp, phí studio, ... và những phụ phí khác thì khách chi trả 100%
+          </p>
+
+          <div class="buttons-container">
+            <div class="price__btn">
+              <a href="#booking">
+                <button class="btn">BOOK A PHOTO</button>
+              </a>
+            </div>
+            <div class="Messenger__btn">
+              <a href="https://www.messenger.com/t/106673022007633/" target="_blank">
+                <button class="btn" id="messengerBtn">CHAT ME</button>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section__container gallery__container">
+        <h2 class="section__header">~ GALLERY ~</h2>
+        <div class="gallery__grid">
+          <img src="assets/image-1.jpg" alt="gallery" />
+          <img src="assets/image-2.jpg" alt="gallery" />
+          <img src="assets/image-3.jpg" alt="gallery" />
+          <img src="assets/image-4.jpg" alt="gallery" />
+          <img src="assets/image-5.jpg" alt="gallery" />
+          <img src="assets/image-6.jpg" alt="gallery" />
+          <img src="assets/image-7.jpg" alt="gallery" />
+          <img src="assets/image-8.jpg" alt="gallery" />
+          <img src="assets/image-9.jpg" alt="gallery" />
+          <img src="assets/image-10.jpg" alt="gallery" />
+          <img src="assets/image-11.jpg" alt="gallery" />
+          <img src="assets/image-12.jpg" alt="gallery" />
+        </div>
+        <div class="gallery__btn">
+          <a href="https://www.facebook.com/tuyenerror/photos" target="_blank">
+            <button class="btn">VIEW GALLERY</button>
+          </a>
+        </div>
+      </section>
+
+      <section class="blog" id="blog">
+        <div class="section__container blog__container">
+          <div class="blog__content">
+            <h2 class="section__header">~ LATEST BLOG ~</h2>
+            <h4>Capturing Emotion in Every Frame</h4>
+            <p>
+              This blog post delves into the importance of storytelling in
+              photography and how Tuyen Error approaches capturing emotion and
+              narrative in their work. Readers will discover the techniques and
+              strategies used by professional photographers to evoke emotion,
+              convey meaning, and create compelling visual narratives that
+              resonate with viewers on a deep level.
+            </p>
+            <div class="blog__btn">
+              <a href="#booking">
+                <button class="btn">BOOK A PHOTO</button>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section__container instagram__container">
+        <h2 class="section__header">~ INSTAGRAM ~</h2>
+        <div class="instagram__flex">
+          <img src="assets/image-1.jpg" alt="instagram" />
+          <img src="assets/image-2.jpg" alt="instagram" />
+          <img src="assets/image-3.jpg" alt="instagram" />
+          <img src="assets/image-4.jpg" alt="instagram" />
+          <img src="assets/image-5.jpg" alt="instagram" />
+          <img src="assets/image-6.jpg" alt="instagram" />
+          <img src="assets/image-7.jpg" alt="instagram" />
+          <img src="assets/image-8.jpg" alt="instagram" />
+        </div>
+      </section>
+
+      <footer id="contact" class="site-footer">
+        <div class="section__container footer__container">
+          <div class="footer__col footer__brand">
+            <a href="#home" class="footer__logo-link" aria-label="Tuyen Error Photography">
+              <img src="assets/logo-dark.png" alt="Tuyen Error Logo" class="footer__logo" />
+            </a>
+            <p class="footer__bio">
+              Lưu giữ những khoảnh khắc chân thật, cảm xúc và tinh tế qua từng khung hình.
+            </p>
+            <div class="footer__socials">
+              <a href="https://www.facebook.com/tuyenerror/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                <i class="ri-facebook-fill"></i>
+              </a>
+              <a href="https://www.instagram.com/tuyen_error/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <i class="ri-instagram-line"></i>
+              </a>
+              <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+                <i class="ri-twitter-fill"></i>
+              </a>
+              <a href="https://www.youtube.com/channel/UCiHa0-6mVASpH2vFYrJKxNw/featured" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                <i class="ri-youtube-fill"></i>
+              </a>
+              <a href="#booking" aria-label="Đặt lịch chụp">
+                <i class="ri-calendar-fill"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="footer__col footer__nav">
+            <h4 class="footer__heading">EXPLORE</h4>
+            <ul class="footer__links">
+              <li><a href="#home">HOME</a></li>
+              <li><a href="#about">ABOUT US</a></li>
+              <li><a href="#service">SERVICES</a></li>
+              <li><a href="#booking">BOOKING</a></li>
+              <li><a href="#client">CLIENT</a></li>
+              <li><a href="#price">PRICE</a></li>
+              <li><a href="#blog">BLOG</a></li>
+              <li><a href="#contact">CONTACT US</a></li>
+            </ul>
+          </div>
+
+          <div class="footer__col footer__touch">
+            <h4 class="footer__heading">STAY IN TOUCH</h4>
+            <div class="footer__contact-list">
+              <a href="mailto:tuyenerror.ks@gmail.com" class="footer__contact-item">
+                <i class="ri-mail-line"></i>
+                <span>tuyenerror.ks@gmail.com</span>
+              </a>
+              <a href="tel:0964984046" class="footer__contact-item">
+                <i class="ri-phone-line"></i>
+                <span>0964 984 046</span>
+              </a>
+            </div>
+
+            <div class="footer__cta-card">
+              <img src="assets/client-1.jpg" alt="Tuyen Error Photo Shoot" class="footer__cta-thumb" />
+              <div class="footer__cta-content">
+                <span class="footer__cta-label">BOOK A PHOTO SHOOT</span>
+                <a href="#booking" class="footer__cta-link">
+                  Đặt lịch cùng Tuyen Error <i class="ri-arrow-right-up-line"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer__bar">
+          <div class="footer__bar-inner">
+            <span>© 2024 Tuyen Error. All rights reserved.</span>
+            <div class="footer__bar-right">
+              <span class="footer__sub-note">Photography &amp; Visual Stories</span>
+              <a href="#admin" id="open-admin-panel-btn" class="footer__admin-stealth" title="Admin">Admin</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Modal khóa Admin khi mở từ nút ẩn -->
+    <div class="admin-lock-screen" id="admin-lock-screen">
+      <form class="admin-lock-box" id="admin-login-form">
+        <button type="button" class="admin-close-modal-btn" id="close-admin-modal-btn" aria-label="Đóng">
+          <i class="ri-close-line"></i>
+        </button>
+        <i class="ri-lock-2-line" style="font-size: 2rem; color: var(--text-dark);"></i>
+        <h1>Admin Tuyen Error</h1>
+        <p>Nhập mật khẩu/mã PIN quản trị để mở danh sách booking.</p>
+        <input type="password" id="admin-pin-input" placeholder="Nhập mã PIN / mật khẩu..." required />
+        <div class="admin-lock-error" id="admin-lock-error"></div>
+        <button type="submit" class="btn" style="width: 100%;">Mở khóa quản trị</button>
+      </form>
+    </div>
+
+    <!-- Khu vực quản lý Admin gộp chung -->
+    <div class="admin-page" id="admin-page">
+      <div class="admin-topbar">
+        <div>
+          <p style="font-size: 0.8rem; color: var(--extra-light);">TUYEN ERROR STUDIO</p>
+          <h1>Quản lý Booking &amp; Gửi phiếu xác nhận PDF</h1>
+        </div>
+        <div class="admin-topbar-actions">
+          <button type="button" id="btn-back-to-site" class="btn btn-sm" style="background: #333;">
+            <i class="ri-arrow-left-line"></i> Về trang chủ
+          </button>
+          <button type="button" id="btn-change-pin" class="btn btn-sm" style="background: #525252;">
+            Đổi mật khẩu
+          </button>
+          <button type="button" id="btn-add-sample" class="btn btn-sm" style="background: #525252;">
+            + Tạo booking mẫu
+          </button>
+          <button type="button" id="btn-lock-admin" class="btn btn-sm" style="background: #7f1d1d;">
+            Khóa lại
+          </button>
+        </div>
       </div>
-    </footer>
+
+      <div class="admin-stats-grid" aria-label="Thống kê booking">
+        <div class="admin-stat-box">
+          <div class="admin-stat-label">Tổng lịch đặt</div>
+          <div class="admin-stat-value" id="stat-total-bookings">0</div>
+        </div>
+        <div class="admin-stat-box">
+          <div class="admin-stat-label">Chờ xác nhận</div>
+          <div class="admin-stat-value" id="stat-pending-bookings">0</div>
+        </div>
+        <div class="admin-stat-box">
+          <div class="admin-stat-label">Đã xác nhận & PDF</div>
+          <div class="admin-stat-value" id="stat-confirmed-bookings">0</div>
+        </div>
+        <div class="admin-stat-box">
+          <div class="admin-stat-label">Cọc dự kiến (50k/lịch)</div>
+          <div class="admin-stat-value" id="stat-deposit-total">0đ</div>
+        </div>
+      </div>
+
+      <div class="admin-card">
+        <div class="admin-toolbar">
+          <div>
+            <h2>Danh sách lịch đặt chụp</h2>
+            <p class="admin-card-sub" style="margin-bottom: 0;">
+              Quản lý lịch chụp, xuất phiếu PDF kèm mã QR Techcombank và gửi email xác nhận.
+            </p>
+          </div>
+          <input
+            type="search"
+            id="admin-search-input"
+            class="admin-search-input"
+            placeholder="Tìm tên, SĐT, mã booking hoặc gói..."
+          />
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="booking-table">
+            <thead>
+              <tr>
+                <th>Khách hàng</th>
+                <th>Liên hệ</th>
+                <th>Lịch chụp</th>
+                <th>Gói chụp & Ghi chú</th>
+                <th>Trạng thái</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="admin-booking-tbody"></tbody>
+          </table>
+        </div>
+
+        <details style="margin-top: 1.25rem;">
+          <summary style="cursor: pointer; font-size: 0.86rem; font-weight: 600; color: #3f3f46;">
+            <i class="ri-code-s-slash-line"></i> Nhập nhanh dữ liệu booking bằng JSON (khi mở trên máy/trình duyệt khác)
+          </summary>
+          <div style="margin-top: 0.75rem;">
+            <p class="admin-card-sub">
+              Dán chuỗi JSON booking để thêm vào danh sách và xuất/gửi PDF xác nhận.
+            </p>
+            <div class="import-row">
+              <input
+                type="text"
+                id="import-booking-input"
+                placeholder='{"name":"Minh Anh","phone":"0912345678","email":"khach@gmail.com","date":"05/12/2026","time":"09:00","packageName":"Personal - Package 1 (250.000 VNĐ)","note":"Chup ngoai canh"}'
+              />
+              <button type="button" id="btn-import-booking" class="btn btn-sm">Thêm vào danh sách</button>
+            </div>
+          </div>
+        </details>
+
+        <div class="admin-log" id="admin-status-log"></div>
+      </div>
+    </div>
 
     <script src="https://unpkg.com/scrollreveal"></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="main.js"></script>
-    <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+    <script>
+      (function setupIntegratedAdmin() {
+        const PIN_HASH_KEY = "tuyen_error_admin_pin_hash_v1";
+        const SESSION_UNLOCK_KEY = "tuyen_error_admin_unlocked_v1";
+        const DEFAULT_PIN = "2026";
+        const STORAGE_KEY = "tuyen_error_bookings_v1";
+
+        const EMAILJS_PUBLIC_KEY = "4dFEWJ5wphcVRWoKy";
+        const EMAILJS_SERVICE_ID = "service_419gtbi";
+        const TEMPLATE_CLIENT_ID = "template_kdxvrqp";
+
+        if (
+            typeof emailjs !== "undefined" &&
+            EMAILJS_PUBLIC_KEY &&
+            !EMAILJS_PUBLIC_KEY.startsWith("4dFEWJ5wphcVRWoKy")
+        ) {
+            emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+        }
+
+        const STUDIO_INFO = {
+            brand: "TUYEN ERROR PHOTO STUDIO",
+            tagline: "Luu giu thanh xuan · Ngoai canh · Studio · Quan Coffee",
+            phone: "0964984046",
+            email: "caotuyenks1605@gmail.com",
+            address: "Cam Duc, Cam Lam, Khanh Hoa (Hoac theo dia diem chup da thong nhat)",
+            bankName: "TECHCOMBANK",
+            bankBin: "970407",
+            accountNumber: "1605200223",
+            accountHolder: "CAO TUYEN",
+            depositValue: 50000,
+            depositAmount: "50.000 VND / goi",
+        };
+
+        const publicWrapper = document.getElementById("public-site-wrapper");
+        const openAdminBtn = document.getElementById("open-admin-panel-btn");
+        const closeAdminModalBtn = document.getElementById("close-admin-modal-btn");
+        const lockScreen = document.getElementById("admin-lock-screen");
+        const adminPage = document.getElementById("admin-page");
+        const loginForm = document.getElementById("admin-login-form");
+        const pinInput = document.getElementById("admin-pin-input");
+        const lockError = document.getElementById("admin-lock-error");
+        const btnBackToSite = document.getElementById("btn-back-to-site");
+        const btnChangePin = document.getElementById("btn-change-pin");
+        const btnLockAdmin = document.getElementById("btn-lock-admin");
+
+        const tbody = document.getElementById("admin-booking-tbody");
+        const statusLog = document.getElementById("admin-status-log");
+        const importInput = document.getElementById("import-booking-input");
+        const btnImport = document.getElementById("btn-import-booking");
+        const btnAddSample = document.getElementById("btn-add-sample");
+        const searchInput = document.getElementById("admin-search-input");
+
+        if (searchInput) {
+            searchInput.addEventListener("input", () => {
+            renderBookings();
+            });
+        }
+        
+
+        function removeVietnameseTones(str) {
+          return String(str || "")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/đ/g, "d")
+            .replace(/Đ/g, "D");
+        }
+
+        function escapeHtml(str) {
+          return String(str || "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+        }
+
+        function getBookings() {
+          try {
+            return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+          } catch {
+            return [];
+          }
+        }
+
+        function saveBookings(list) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        }
+
+        function setLog(msg, isError = false) {
+          if (!statusLog) return;
+          statusLog.textContent = msg;
+          statusLog.style.color = isError ? "#b91c1c" : "#166534";
+        }
+
+        function crc16Ccitt(str) {
+          let crc = 0xffff;
+          for (let i = 0; i < str.length; i++) {
+            crc ^= str.charCodeAt(i) << 8;
+            for (let j = 0; j < 8; j++) {
+              if ((crc & 0x8000) !== 0) {
+                crc = ((crc << 1) ^ 0x1021) & 0xffff;
+              } else {
+                crc = (crc << 1) & 0xffff;
+              }
+            }
+          }
+          return crc.toString(16).toUpperCase().padStart(4, "0");
+        }
+
+        function tlv(id, value) {
+          const v = String(value ?? "");
+          const len = String(v.length).padStart(2, "0");
+          return `${id}${len}${v}`;
+        }
+
+        function loadImageAsDataUrl(src) {
+            return new Promise((resolve, reject) => {
+                const img = new Image();
+                img.crossOrigin = "anonymous";
+                img.onload = () => {
+                try {
+                    const canvas = document.createElement("canvas");
+                    canvas.width = img.naturalWidth || img.width;
+                    canvas.height = img.naturalHeight || img.height;
+                    const ctx = canvas.getContext("2d");
+                    ctx.drawImage(img, 0, 0);
+                    resolve(canvas.toDataURL("image/jpeg", 0.92));
+                } catch (err) {
+                    reject(err);
+                }
+                };
+                img.onerror = reject;
+                img.src = src;
+            });
+            }
+
+            async function generateRealQrDataUrl(booking) {
+            const candidates = ["assets/qrcode.jpg", "qrcode.jpg"];
+            for (const path of candidates) {
+                try {
+                const dataUrl = await loadImageAsDataUrl(path);
+                if (dataUrl) return dataUrl;
+                } catch (err) {
+                // Thử đường dẫn tiếp theo
+                }
+            }
+            console.warn("Không tải được ảnh qrcode.jpg. Kiểm tra lại đường dẫn file ảnh.");
+            return null;
+            }
+
+            function buildPdfDoc(booking, qrDataUrl = null) {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({ unit: "mm", format: "a4" });
+            const pageWidth = doc.internal.pageSize.getWidth();
+            const marginX = 16;
+            const contentWidth = pageWidth - marginX * 2;
+
+            doc.setFillColor(18, 18, 18);
+            doc.rect(0, 0, pageWidth, 38, "F");
+
+            doc.setFillColor(212, 175, 55);
+            doc.rect(0, 38, pageWidth, 1.5, "F");
+
+            doc.setTextColor(255, 255, 255);
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(17);
+            doc.text(STUDIO_INFO.brand, marginX, 16);
+
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(9);
+            doc.setTextColor(220, 220, 220);
+            doc.text("PHIEU XAC NHAN DAT LICH CHUP ANH", marginX, 24);
+            doc.text(removeVietnameseTones(STUDIO_INFO.tagline), marginX, 31);
+
+            const codeText = `MA: ${removeVietnameseTones(booking.id || "N/A")}`;
+            doc.setFillColor(38, 38, 38);
+            doc.roundedRect(pageWidth - marginX - 48, 11, 48, 14, 2, 2, "F");
+            doc.setTextColor(255, 255, 255);
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(9.5);
+            doc.text(codeText, pageWidth - marginX - 24, 20, { align: "center" });
+
+            let y = 48;
+            doc.setFillColor(249, 250, 251);
+            doc.setDrawColor(229, 231, 235);
+            doc.roundedRect(marginX, y, contentWidth, 25, 2.5, 2.5, "FD");
+
+            doc.setTextColor(17, 24, 39);
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(9.5);
+            doc.text("THONG TIN STUDIO & DIA DIEM", marginX + 5, y + 7);
+
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(8.8);
+            doc.setTextColor(55, 65, 81);
+            doc.text(
+                `Hotline / Zalo: ${STUDIO_INFO.phone}   |   Email: ${STUDIO_INFO.email}`,
+                marginX + 5,
+                y + 13.5
+            );
+            const addrLines = doc.splitTextToSize(
+                `Dia chi: ${removeVietnameseTones(STUDIO_INFO.address)}`,
+                contentWidth - 10
+            );
+            doc.text(addrLines, marginX + 5, y + 19.5);
+
+            y += 33;
+            doc.setTextColor(17, 24, 39);
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(10.8);
+            doc.text("CHI TIET LICH CHUP DA XAC NHAN", marginX, y);
+
+            y += 3.5;
+            doc.setDrawColor(17, 24, 39);
+            doc.setLineWidth(0.5);
+            doc.line(marginX, y, marginX + contentWidth, y);
+
+            y += 5.5;
+            const rows = [
+                ["Ma booking", removeVietnameseTones(booking.id || "")],
+                ["Khach hang", removeVietnameseTones(booking.name || "")],
+                ["SDT / Zalo", removeVietnameseTones(booking.phone || "")],
+                ["Email", removeVietnameseTones(booking.email || "Khong co")],
+                [
+                "Ngay & Gio chup",
+                `${removeVietnameseTones(booking.date || "")}  |  ${removeVietnameseTones(booking.time || "")}`,
+                ],
+                ["Goi chup", removeVietnameseTones(booking.packageName || "")],
+                ["Ghi chu", removeVietnameseTones(booking.note || "Khong co")],
+                ["Trang thai", "DA XAC NHAN"],
+            ];
+
+            const labelColWidth = 40;
+            const valColWidth = contentWidth - labelColWidth;
+            doc.setLineWidth(0.2);
+
+            rows.forEach(([label, value], idx) => {
+                const wrappedVal = doc.splitTextToSize(String(value), valColWidth - 8);
+                const rowHeight = Math.max(8.5, wrappedVal.length * 4.8 + 3.2);
+
+                doc.setFillColor(
+                idx % 2 === 0 ? 255 : 248,
+                idx % 2 === 0 ? 255 : 250,
+                idx % 2 === 0 ? 255 : 252
+                );
+                doc.setDrawColor(226, 232, 240);
+                doc.rect(marginX, y, contentWidth, rowHeight, "FD");
+                doc.line(marginX + labelColWidth, y, marginX + labelColWidth, y + rowHeight);
+
+                doc.setFont("helvetica", "bold");
+                doc.setFontSize(8.8);
+                doc.setTextColor(71, 85, 105);
+                doc.text(label, marginX + 4, y + 5.6);
+
+                const isStatusRow = idx === rows.length - 1;
+                doc.setFont("helvetica", isStatusRow ? "bold" : "normal");
+                doc.setFontSize(9);
+                doc.setTextColor(
+                isStatusRow ? 22 : 17,
+                isStatusRow ? 101 : 24,
+                isStatusRow ? 52 : 39
+                );
+                doc.text(wrappedVal, marginX + labelColWidth + 4, y + 5.6);
+
+                y += rowHeight;
+            });
+
+            y += 8;
+            const boxHeight = 78;
+            doc.setFillColor(255, 251, 235);
+            doc.setDrawColor(245, 158, 11);
+            doc.setLineWidth(0.5);
+            doc.roundedRect(marginX, y, contentWidth, boxHeight, 3, 3, "FD");
+
+            doc.setTextColor(146, 64, 14);
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(10.5);
+            doc.text("THANH TOAN QR & DAT COC CHOT LICH", marginX + 6, y + 8.5);
+
+            const qrBoxWidth = 48;
+            const qrBoxHeight = 52;
+            const qrX = marginX + contentWidth - qrBoxWidth - 6;
+            const qrY = y + 11;
+            const transferContent = `COC ${removeVietnameseTones(booking.id || "")} - ${removeVietnameseTones(booking.name || "")}`;
+
+            doc.setFillColor(255, 255, 255);
+            doc.setDrawColor(217, 119, 6);
+            doc.setLineWidth(0.4);
+            doc.roundedRect(qrX, qrY, qrBoxWidth, qrBoxHeight, 2, 2, "FD");
+
+            if (qrDataUrl) {
+                doc.addImage(qrDataUrl, "JPEG", qrX + 2, qrY + 2, qrBoxWidth - 4, qrBoxHeight - 4);
+            }
+
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(7.5);
+            doc.setTextColor(120, 53, 15);
+            doc.text("QUET QR TECHCOMBANK", qrX + qrBoxWidth / 2, qrY + qrBoxHeight + 4.5, {
+                align: "center",
+            });
+
+            const leftTextWidth = contentWidth - qrBoxWidth - 18;
+            let infoY = y + 16.5;
+
+            const bankDetails = [
+                `Ngan hang: ${STUDIO_INFO.bankName}`,
+                `STK: ${STUDIO_INFO.accountNumber}`,
+                `Chu TK: ${STUDIO_INFO.accountHolder}`,
+                `Tien coc: ${removeVietnameseTones(STUDIO_INFO.depositAmount)}`,
+                `Noi dung CK: ${transferContent}`,
+            ];
+
+            bankDetails.forEach((line, index) => {
+                const wrapped = doc.splitTextToSize(line, leftTextWidth);
+                doc.setFont("helvetica", index === 1 || index === 3 ? "bold" : "normal");
+                doc.setFontSize(8.8);
+                doc.setTextColor(
+                index === 1 || index === 3 ? 120 : 55,
+                index === 1 || index === 3 ? 53 : 65,
+                index === 1 || index === 3 ? 15 : 81
+                );
+                doc.text(wrapped, marginX + 6, infoY);
+                infoY += wrapped.length * 4.7 + 1;
+            });
+
+            doc.setFont("helvetica", "italic");
+            doc.setFontSize(7.8);
+            doc.setTextColor(120, 53, 15);
+            const noteLines = doc.splitTextToSize(
+                `Sau khi CK, gui anh bien lai qua Zalo/Hotline ${STUDIO_INFO.phone} de chot lich.`,
+                leftTextWidth
+            );
+            doc.text(noteLines, marginX + 6, Math.min(infoY + 1, y + boxHeight - 5));
+
+            doc.setFont("helvetica", "italic");
+            doc.setFontSize(8);
+            doc.setTextColor(107, 114, 128);
+            doc.text(
+                "Cam on ban da tin tuong va lua chon Tuyen Error Photo Studio!",
+                pageWidth / 2,
+                286,
+                { align: "center" }
+            );
+
+            return doc;
+            }
+
+        function renderBookings() {
+            if (!tbody) return;
+            const bookings = getBookings();
+
+            const totalEl = document.getElementById("stat-total-bookings");
+            const pendingEl = document.getElementById("stat-pending-bookings");
+            const confirmedEl = document.getElementById("stat-confirmed-bookings");
+            const depositEl = document.getElementById("stat-deposit-total");
+
+            if (totalEl) totalEl.textContent = String(bookings.length);
+            if (pendingEl) {
+                pendingEl.textContent = String(bookings.filter((b) => b.status !== "confirmed").length);
+            }
+            if (confirmedEl) {
+                confirmedEl.textContent = String(bookings.filter((b) => b.status === "confirmed").length);
+            }
+            if (depositEl) {
+                const sumDeposit = bookings.length * STUDIO_INFO.depositValue;
+                depositEl.textContent = `${sumDeposit.toLocaleString("vi-VN")}đ`;
+            }
+
+            const keyword = (searchInput ? searchInput.value : "").trim().toLowerCase();
+            const filtered = keyword
+                ? bookings.filter((b) =>
+                    [b.id, b.name, b.phone, b.email, b.packageName, b.date, b.time, b.note]
+                    .filter(Boolean)
+                    .some((field) => String(field).toLowerCase().includes(keyword))
+                )
+                : bookings;
+
+            if (!filtered.length) {
+                tbody.innerHTML = `
+                <tr>
+                    <td colspan="6" style="text-align: center; color: var(--text-light); padding: 2rem;">
+                    ${
+                        keyword
+                        ? "Không tìm thấy booking nào khớp với từ khóa."
+                        : 'Chưa có booking nào trong danh sách. Bạn có thể bấm "Tạo booking mẫu" hoặc dán dữ liệu ở khung phía trên.'
+                    }
+                    </td>
+                </tr>
+                `;
+                return;
+            }
+
+          tbody.innerHTML = bookings
+            .map((b) => {
+              const isConfirmed = b.status === "confirmed";
+              return `
+                <tr data-id="${escapeHtml(b.id)}">
+                  <td><strong>${escapeHtml(b.name)}</strong><br><span style="font-size: 0.78rem; color: var(--text-light);">${escapeHtml(b.id)}</span></td>
+                  <td>${escapeHtml(b.phone)}<br><span style="font-size: 0.85rem;">${escapeHtml(b.email)}</span></td>
+                  <td><strong>${escapeHtml(b.date)}</strong><br><span>${escapeHtml(b.time)}</span></td>
+                  <td>${escapeHtml(b.packageName)}<br><span style="font-size: 0.82rem; color: var(--text-light);">Ghi chú: ${escapeHtml(b.note || "Không có")}</span></td>
+                  <td>
+                    <span class="status-badge ${isConfirmed ? "status-confirmed" : "status-pending"}">
+                      ${isConfirmed ? "Đã xác nhận & gửi PDF" : "Chờ xác nhận"}
+                    </span>
+                  </td>
+                  <td style="white-space: nowrap;">
+                    <button type="button" class="btn btn-sm js-confirm-send">
+                      <i class="ri-mail-send-line"></i> ${isConfirmed ? "Gửi lại PDF" : "Xác nhận & Gửi PDF"}
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline js-download-pdf">
+                      <i class="ri-file-pdf-2-line"></i> PDF
+                    </button>
+                    <button type="button" class="btn btn-sm btn-danger-outline js-delete">
+                      <i class="ri-delete-bin-line"></i>
+                    </button>
+                  </td>
+                </tr>
+              `;
+            })
+            .join("");
+        }
+
+        async function sha256(text) {
+          const buf = new TextEncoder().encode(text);
+          const digest = await crypto.subtle.digest("SHA-256", buf);
+          return Array.from(new Uint8Array(digest))
+            .map((b) => b.toString(16).padStart(2, "0"))
+            .join("");
+        }
+
+        async function ensureDefaultPin() {
+          if (!localStorage.getItem(PIN_HASH_KEY)) {
+            localStorage.setItem(PIN_HASH_KEY, await sha256(DEFAULT_PIN));
+          }
+        }
+
+        function showPublicSite() {
+          lockScreen.classList.remove("open");
+          adminPage.classList.remove("unlocked");
+          publicWrapper.style.display = "block";
+        }
+
+        function unlockAdminView() {
+          sessionStorage.setItem(SESSION_UNLOCK_KEY, "1");
+          lockScreen.classList.remove("open");
+          publicWrapper.style.display = "none";
+          adminPage.classList.add("unlocked");
+          renderBookings();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function openAdminEntry(e) {
+          e.preventDefault();
+          if (sessionStorage.getItem(SESSION_UNLOCK_KEY) === "1") {
+            unlockAdminView();
+          } else {
+            lockError.textContent = "";
+            pinInput.value = "";
+            lockScreen.classList.add("open");
+            pinInput.focus();
+          }
+        }
+
+        if (openAdminBtn) {
+          openAdminBtn.addEventListener("click", openAdminEntry);
+        }
+
+        if (closeAdminModalBtn) {
+          closeAdminModalBtn.addEventListener("click", showPublicSite);
+        }
+
+        if (btnBackToSite) {
+          btnBackToSite.addEventListener("click", showPublicSite);
+        }
+
+        if (btnLockAdmin) {
+          btnLockAdmin.addEventListener("click", () => {
+            sessionStorage.removeItem(SESSION_UNLOCK_KEY);
+            showPublicSite();
+          });
+        }
+
+        if (loginForm) {
+          loginForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            await ensureDefaultPin();
+            const inputHash = await sha256(pinInput.value.trim());
+            const savedHash = localStorage.getItem(PIN_HASH_KEY);
+            if (inputHash === savedHash) {
+              unlockAdminView();
+            } else {
+              lockError.textContent = "Mật khẩu / mã PIN chưa đúng.";
+            }
+          });
+        }
+
+        if (btnChangePin) {
+          btnChangePin.addEventListener("click", async () => {
+            const nextPin = prompt("Nhập mật khẩu / mã PIN mới (tối thiểu 4 ký tự):");
+            if (!nextPin || nextPin.trim().length < 4) {
+              alert("Mật khẩu phải có ít nhất 4 ký tự.");
+              return;
+            }
+            localStorage.setItem(PIN_HASH_KEY, await sha256(nextPin.trim()));
+            alert("Đã cập nhật mật khẩu quản trị trên trình duyệt này.");
+          });
+        }
+
+        if (tbody) {
+          tbody.addEventListener("click", async (e) => {
+            const row = e.target.closest("tr");
+            if (!row) return;
+            const id = row.dataset.id;
+            const bookings = getBookings();
+            const booking = bookings.find((item) => item.id === id);
+            if (!booking) return;
+
+            if (e.target.closest(".js-delete")) {
+              const updated = bookings.filter((item) => item.id !== id);
+              saveBookings(updated);
+              renderBookings();
+              setLog(`Đã xóa booking ${id}.`);
+              return;
+            }
+
+            if (e.target.closest(".js-download-pdf")) {
+              const fileName = `Phieu-Xac-Nhan-${removeVietnameseTones(booking.name)}.pdf`;
+              const qrDataUrl = await generateRealQrDataUrl(booking);
+              const doc = buildPdfDoc(booking, qrDataUrl);
+              doc.save(fileName);
+              setLog(`Đã tải file PDF cho ${booking.name}.`);
+              return;
+            }
+
+            if (e.target.closest(".js-confirm-send")) {
+              if (!booking.email) {
+                setLog("Booking này chưa có email khách hàng.", true);
+                return;
+              }
+
+              const confirmBtn = e.target.closest(".js-confirm-send");
+              confirmBtn.disabled = true;
+              const oldHtml = confirmBtn.innerHTML;
+              confirmBtn.innerHTML = `<i class="ri-loader-4-line"></i> Đang xử lý...`;
+
+              try {
+                const fileName = `Phieu-Xac-Nhan-${removeVietnameseTones(booking.name)}.pdf`;
+                const qrDataUrl = await generateRealQrDataUrl(booking);
+                const doc = buildPdfDoc(booking, qrDataUrl);
+                doc.save(fileName);
+
+                if (
+                  typeof emailjs === "undefined" ||
+                  !EMAILJS_PUBLIC_KEY ||
+                  !EMAILJS_SERVICE_ID ||
+                  !TEMPLATE_CLIENT_ID ||
+                  EMAILJS_PUBLIC_KEY.startsWith("4dFEWJ5wphcVRWoKy") ||
+                  EMAILJS_SERVICE_ID.startsWith("service_419gtbi") ||
+                  TEMPLATE_CLIENT_ID.startsWith("template_kdxvrqp")
+                ) {
+                  booking.status = "confirmed";
+                  saveBookings(bookings);
+                  renderBookings();
+                  setLog(`Đã tải file ${fileName} về máy và cập nhật trạng thái xác nhận.`);
+                  return;
+                }
+
+                await emailjs.send(EMAILJS_SERVICE_ID, TEMPLATE_CLIENT_ID, {
+                  to_name: booking.name,
+                  to_email: booking.email,
+                  booking_id: booking.id,
+                  booking_date: booking.date,
+                  booking_time: booking.time,
+                  package_name: booking.packageName,
+                  note: booking.note || "Không có",
+                });
+
+                booking.status = "confirmed";
+                saveBookings(bookings);
+                renderBookings();
+                setLog(
+                  `Đã gửi email tới ${booking.email} và tải file ${fileName} về máy (bạn gửi thêm file này qua Zalo/Messenger cho khách nhé).`
+                );
+              } catch (err) {
+                console.error(err);
+                confirmBtn.disabled = false;
+                confirmBtn.innerHTML = oldHtml;
+                setLog(`Gửi email thất bại cho ${booking.email}. Kiểm tra lại cấu hình EmailJS.`, true);
+              }
+            }
+          });
+        }
+
+        if (btnImport && importInput) {
+          btnImport.addEventListener("click", () => {
+            const raw = importInput.value.trim();
+            if (!raw) {
+              setLog("Vui lòng dán chuỗi JSON booking trước khi thêm.", true);
+              return;
+            }
+
+            try {
+              const parsed = JSON.parse(raw);
+              const bookings = getBookings();
+              const newItem = {
+                id: parsed.id || `BK-${Date.now().toString().slice(-6)}`,
+                name: parsed.name || "Khách hàng",
+                phone: parsed.phone || "",
+                email: parsed.email || "",
+                date: parsed.date || "",
+                time: parsed.time || "",
+                packageName: parsed.packageName || "",
+                note: parsed.note || "",
+                status: "pending",
+              };
+              bookings.unshift(newItem);
+              saveBookings(bookings);
+              renderBookings();
+              importInput.value = "";
+              setLog(`Đã thêm booking của ${newItem.name}.`);
+            } catch {
+              setLog("Chuỗi JSON không hợp lệ. Vui lòng kiểm tra lại định dạng.", true);
+            }
+          });
+        }
+
+        if (btnAddSample) {
+          btnAddSample.addEventListener("click", () => {
+            const bookings = getBookings();
+            bookings.unshift({
+              id: `BK-${Date.now().toString().slice(-6)}`,
+              name: "Nguyễn Minh Khôi",
+              phone: "0964984046",
+              email: "minhkhoi.test@example.com",
+              date: "05/12/2026",
+              time: "09:00",
+              packageName: "Personal - Package 1 (250.000 VNĐ)",
+              note: "Chụp ngoại cảnh buổi sáng",
+              status: "pending",
+            });
+            saveBookings(bookings);
+            renderBookings();
+            setLog("Đã thêm 1 booking mẫu để bạn test xác nhận & xuất PDF.");
+          });
+        }
+
+        window.addEventListener("tuyen-error:bookings-updated", () => {
+          if (adminPage && adminPage.classList.contains("unlocked")) {
+            renderBookings();
+          }
+        });
+
+        sessionStorage.removeItem(SESSION_UNLOCK_KEY);
+        ensureDefaultPin().then(() => {
+          showPublicSite();
+        });
+      })();
+    </script>
   </body>
 </html>
-
