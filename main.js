@@ -1200,3 +1200,62 @@ Vui lòng chờ Tuyen Error xác nhận.`,
     showPublicSite();
   });
 })();
+/* ================= TESTIMONIAL ARROWS & QUICK SCROLL ================= */
+(function setupTestimonialsAndQuickScroll() {
+  const prevBtn = document.getElementById("testimonial-prev");
+  const nextBtn = document.getElementById("testimonial-next");
+  const swiperEl = document.querySelector("#client .swiper");
+
+  function getSwiper() {
+    return swiperEl && swiperEl.swiper ? swiperEl.swiper : null;
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener("click", () => {
+      const sw = getSwiper();
+      if (sw) {
+        sw.slidePrev();
+      } else {
+        const slides = Array.from(document.querySelectorAll("#client .swiper-slide"));
+        if (!slides.length) return;
+        const activeIdx = slides.findIndex((s) => s.classList.contains("swiper-slide-active"));
+        const nextIdx = activeIdx > 0 ? activeIdx - 1 : slides.length - 1;
+        slides[nextIdx].scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener("click", () => {
+      const sw = getSwiper();
+      if (sw) {
+        sw.slideNext();
+      } else {
+        const slides = Array.from(document.querySelectorAll("#client .swiper-slide"));
+        if (!slides.length) return;
+        const activeIdx = slides.findIndex((s) => s.classList.contains("swiper-slide-active"));
+        const nextIdx = activeIdx >= 0 && activeIdx < slides.length - 1 ? activeIdx + 1 : 0;
+        slides[nextIdx].scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }
+    });
+  }
+
+  const scrollTopBtn = document.getElementById("scroll-top-btn");
+  const scrollBottomBtn = document.getElementById("scroll-bottom-btn");
+
+  if (scrollTopBtn) {
+    scrollTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  if (scrollBottomBtn) {
+    scrollBottomBtn.addEventListener("click", () => {
+      const maxHeight = Math.max(
+        document.body.scrollHeight,
+        document.documentElement.scrollHeight
+      );
+      window.scrollTo({ top: maxHeight, behavior: "smooth" });
+    });
+  }
+})();
